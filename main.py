@@ -16,6 +16,15 @@ class Task:
     def complete(self):
         self.done = True
 
+@ft.control
+class TaskCard(ft.Container):
+    task: Task | None = None
+
+    def init(self):
+        self.padding = 15
+        self.border_radius = 10
+        self.bgcolor = ft.Colors.GREEN_100 if self.task.done else ft.Colors.BLUE_100
+        self.content = ft.Text(self.task.describe(), size=18, color=ft.Colors.BLACK)
 
 def main(page: ft.Page):
     page.title = "Task List"
@@ -29,7 +38,7 @@ def main(page: ft.Page):
     tasks[0].complete()
 
     for task in tasks:
-        page.add(ft.Text(task.describe(), size=18))
+        page.add(TaskCard(task=task))
 
 
 ft.run(main)
